@@ -1,0 +1,8 @@
+bloodconnect.db
+*_backup.db
+database/
+.git-old/
+.vscode/
+__pycache__/
+.venv/
+.env

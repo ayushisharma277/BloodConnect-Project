@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Donor Profile | BloodConnect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff7f7;
+            color: #333;
+        }
+
+        nav {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            color: #c62828;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 22px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #c62828;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #b71c1c, #ef5350);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 8px 25px rgba(198,40,40,0.18);
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            opacity: .95;
+        }
+
+        .hero-icon {
+            font-size: 75px;
+        }
+
+        .section-title {
+            margin: 35px 0 18px;
+            font-size: 21px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #ffe5e5;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            color: #c62828;
+            font-size: 23px;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-card p {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .profile-section {
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid #ffe5e5;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .detail {
+            background: #fff7f7;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #ffe5e5;
+        }
+
+        .detail p {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .detail h3 {
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            color: #18864b;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c62828;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #a31515;
+        }
+
+        .message {
+            background: #fff0f0;
+            border-left: 4px solid #c62828;
+            padding: 22px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .message h3 {
+            color: #b71c1c;
+            margin-bottom: 7px;
+        }
+
+        .message p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .empty-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .empty p {
+            color: #777;
+            margin: 10px 0 20px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        @media(max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 28px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .hero-icon {
+                font-size: 48px;
+            }
+
+            .profile-section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">❤️ BloodConnect</div>
+    <div>
+        <a href="/dashboard">Home</a>
+        <a href="/find-donor">Find Donors</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    {% if donor %}
+
+    <section class="hero">
+        <div>
+            <h1>My Donor Profile ❤️</h1>
+            <p>Welcome, {{ name }}!</p>
+            <p style="margin-top:10px;">
+                Your contribution can help save someone's life.
+            </p>
+        </div>
+        <div class="hero-icon">🩸</div>
+    </section>
+
+    <h2 class="section-title">Donor Information</h2>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">🩸</div>
+            <h2>{{ donor.blood_group }}</h2>
+            <p>Blood Group</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📍</div>
+            <h2>{{ donor.city }}</h2>
+            <p>City</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">❤️</div>
+            <h2>{{ donor.availability }}</h2>
+            <p>Availability Status</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Personal Details</h2>
+
+    <section class="profile-section">
+        <div class="details">
+
+            <div class="detail">
+                <p>Full Name</p>
+                <h3>{{ name }}</h3>
+            </div>
+
+            <div class="detail">
+                <p>Phone Number</p>
+                <h3>{{ donor.phone }}</h3>
+            </div>
+
+            <div class="detail">
+                <p>Age</p>
+                <h3>{{ donor.age }} years</h3>
+            </div>
+
+            <div class="detail">
+                <p>Blood Group</p>
+                <h3>{{ donor.blood_group }}</h3>
+            </div>
+
+            <div class="detail">
+                <p>City</p>
+                <h3>{{ donor.city }}</h3>
+            </div>
+
+            <div class="detail">
+                <p>Availability</p>
+                <h3 class="status">{{ donor.availability }}</h3>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <a href="/donate-blood" class="btn">Edit Profile</a>
+            <a href="/dashboard" class="btn">Back to Dashboard</a>
+        </div>
+    </section>
+
+    <section class="message">
+        <h3>💗 Thank You for Being a Donor!</h3>
+        <p>Your willingness to donate blood can give someone another chance at life.</p>
+    </section>
+
+    {% else %}
+
+    <section class="profile-section empty">
+        <div class="empty-icon">🩸</div>
+        <h2>No Donor Profile Found</h2>
+        <p>Create your donor profile and become a part of our lifesaving community.</p>
+        <a href="/donate-blood" class="btn">Become a Donor</a>
+        <a href="/dashboard" class="btn">Dashboard</a>
+    </section>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 BloodConnect | Connecting Donors, Saving Lives ❤️
+</footer>
+
+</body>
+</html>

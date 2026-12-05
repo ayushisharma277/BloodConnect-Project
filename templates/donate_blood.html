@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Profile - BloodConnect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff7f7;
+            margin: 0;
+            padding: 30px 15px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 25px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+            border: 1px solid #ffe5e5;
+        }
+
+        h2 {
+            text-align: center;
+            color: #c62828;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #c62828;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #a31515;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #c62828;
+            text-decoration: none;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🩸 {% if donor %}Edit Donor Profile{% else %}Become a Blood Donor{% endif %}</h2>
+
+    <p class="subtitle">
+        {% if donor %}
+            Update your donor information below.
+        {% else %}
+            Join our community and help save lives.
+        {% endif %}
+    </p>
+
+    <form method="POST">
+
+        <label>Blood Group</label>
+        <select name="blood_group" required>
+            <option value="">Select Blood Group</option>
+
+            {% for group in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+                <option value="{{ group }}"
+                    {% if donor and donor.blood_group == group %}selected{% endif %}>
+                    {{ group }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>City</label>
+        <input type="text" name="city"
+               value="{{ donor.city if donor else '' }}" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone"
+               value="{{ donor.phone if donor else '' }}"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <label>Age</label>
+        <input type="number" name="age"
+               value="{{ donor.age if donor else '' }}"
+               min="18" max="100" required>
+
+        <label>Availability</label>
+        <select name="availability" required>
+            <option value="Available"
+                {% if donor and donor.availability == 'Available' %}selected{% endif %}>
+                Available
+            </option>
+
+            <option value="Unavailable"
+                {% if donor and donor.availability == 'Unavailable' %}selected{% endif %}>
+                Unavailable
+            </option>
+        </select>
+
+        <button type="submit">
+            {% if donor %}Update Profile{% else %}Save Donor Profile{% endif %}
+        </button>
+
+    </form>
+
+    <a href="/my-donor-profile">Back to My Donor Profile</a>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
+]=
++

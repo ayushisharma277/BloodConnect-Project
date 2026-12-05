@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodConnect | Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff7f7;
+            color: #333;
+        }
+
+        nav {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            color: #c62828;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 22px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #c62828;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #b71c1c, #ef5350);
+            color: white;
+            padding: 42px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 8px 25px rgba(198,40,40,0.18);
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .hero-icon {
+            font-size: 75px;
+        }
+
+        .section-title {
+            margin: 35px 0 18px;
+            color: #333;
+            font-size: 21px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid #ffe5e5;
+        }
+
+        .stat-icon {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            color: #c62828;
+        }
+
+        .stat-card p {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .action-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #ffe5e5;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .action-card .icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .action-card h3 {
+            color: #b71c1c;
+            margin-bottom: 8px;
+        }
+
+        .action-card p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c62828;
+            margin-bottom: 10px;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #a31515;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .message {
+            background: #fff0f0;
+            border-left: 4px solid #c62828;
+            padding: 22px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .message h3 {
+            color: #b71c1c;
+            margin-bottom: 7px;
+        }
+
+        .message p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 28px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .hero-icon {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">❤️ BloodConnect</div>
+
+        <div>
+            <a href="/dashboard">Home</a>
+            <a href="#actions">Services</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <section class="hero">
+            <div>
+                <h1>Welcome, {{ name }}! 👋</h1>
+                <p>Every drop counts. Every life matters.</p>
+                <p style="margin-top:12px;">
+                    Together, let's build a community that saves lives.
+                </p>
+            </div>
+
+            <div class="hero-icon">🩸</div>
+        </section>
+
+        <h2 class="section-title">Our Community at a Glance</h2>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">🩸</div>
+                <h2>{{ donor_count }}</h2>
+                <p>Available Donors</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <h2>{{ request_count }}</h2>
+                <p>Blood Requests</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">❤️</div>
+                <h2>24/7</h2>
+                <p>Spreading Hope</p>
+            </div>
+
+        </section>
+
+        <h2 class="section-title" id="actions">What Would You Like to Do?</h2>
+
+        <section class="actions">
+
+            <div class="action-card">
+                <div class="icon">📩</div>
+                <h3>Blood Requests</h3>
+                <p>View matching blood requests and respond to people in need.</p>
+                <a href="/donor-requests" class="btn">View Requests</a>
+            </div>
+
+            <div class="action-card">
+                <div class="icon">🔍</div>
+                <h3>Find a Donor</h3>
+                <p>Search for people who can donate the blood group you need.</p>
+                <a href="/find-donor" class="btn">Find Donors</a>
+            </div>
+
+            <div class="action-card">
+                <h3>My Donor Profile</h3>
+                <p>View your donor details and availability.</p>
+                <a href="/my-donor-profile" class="btn">My Donor Profile</a>
+            </div>
+
+            <div class="action-card">
+                <div class="icon">🩸</div>
+                <h3>Become a Donor</h3>
+                <p>Make yourself available and help someone in need.</p>
+                <a href="/donate-blood" class="btn">Donate Blood</a>
+            </div>
+
+            <div class="action-card">
+                <div class="icon">📋</div>
+                <h3>Blood Requests</h3>
+                <p>Create a blood request or keep track of your requests.</p>
+                <div class="button-group">
+                    <a href="/request-blood" class="btn">Request Blood</a>
+                    <a href="/my-requests" class="btn">My Requests</a>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="message">
+            <h3>💗 Be Someone's Reason to Smile</h3>
+            <p>Your small step can make a big difference. Donate blood and help save a precious life.</p>
+        </section>
+
+    </div>
+
+    <footer>
+        © 2026 BloodConnect | Connecting Donors, Saving Lives ❤️
+    </footer>
+
+</body>
+</html>

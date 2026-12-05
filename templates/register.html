@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BloodConnect - Register</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe5e5, #fff5f5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .register-box {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(150, 0, 0, 0.15);
+        }
+
+        h1 {
+            color: #c62828;
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 9px 0;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #a31515;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+        }
+
+        a {
+            color: #c62828;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+
+        <h1>❤️ BloodConnect</h1>
+        <h2>Create Your Account</h2>
+
+        <form action="/register" method="POST">
+
+            <input type="text" name="name"
+                   placeholder="Full Name" required>
+
+            <input type="email" name="email"
+                   placeholder="Email Address" required>
+
+            <input type="password" name="password"
+                   placeholder="Create Password"
+                   minlength="6" required>
+
+            <input type="tel" name="phone"
+                   placeholder="Phone Number" required>
+
+            <input type="number" name="age"
+                   placeholder="Age" min="18" max="100" required>
+
+            <input type="text" name="city"
+                   placeholder="Your City" required>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p>Already have an account?
+            <a href="/">Login here</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

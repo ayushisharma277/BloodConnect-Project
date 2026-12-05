@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Requests | BloodConnect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff7f7;
+            margin: 0;
+            color: #333;
+        }
+
+        nav {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 3px 15px #0000000d;
+        }
+
+        .logo {
+            color: #c62828;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #b71c1c, #ef5350);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .request-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #ffe5e5;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .request-card h3 {
+            color: #b71c1c;
+        }
+
+        .request-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .blood {
+            color: #c62828;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            margin: 8px 8px 0 0;
+        }
+
+        .accept { background: #18864b; }
+        .reject { background: #c62828; }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 14px;
+            color: #777;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">❤️ BloodConnect</div>
+    <a href="/dashboard">Back to Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <section class="hero">
+        <h1>Blood Requests 🩸</h1>
+        <p>Help someone in need by responding to a blood request.</p>
+    </section>
+
+    {% if requests %}
+
+        {% for item in requests %}
+
+        <div class="request-card">
+
+            <h3>{{ item.patient_name }}</h3>
+
+            <div class="blood">{{ item.blood_group }}</div>
+
+            <p><b>Units:</b> {{ item.units }}</p>
+            <p><b>Hospital:</b> {{ item.hospital }}</p>
+            <p><b>City:</b> {{ item.city }}</p>
+            <p><b>Contact:</b> {{ item.contact }}</p>
+            <p><b>Required Date:</b> {{ item.required_date }}</p>
+            <p><b>Emergency:</b> {{ item.is_emergency }}</p>
+
+            <form method="POST"
+                  action="/respond-request/{{ item.id }}">
+
+                <button class="accept"
+                        type="submit"
+                        name="response"
+                        value="Accepted">
+                    Accept Request
+                </button>
+
+                <button class="reject"
+                        type="submit"
+                        name="response"
+                        value="Rejected">
+                    Reject Request
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Matching Requests Found</h2>
+            <p>There are currently no pending requests matching your blood group.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 BloodConnect | Connecting Donors, Saving Lives ❤️
+</footer>
+
+</body>
+</html>

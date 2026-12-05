@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Donors | BloodConnect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff7f7;
+            color: #333;
+        }
+
+        nav {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            color: #c62828;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        h2 {
+            color: #b71c1c;
+            margin-bottom: 10px;
+        }
+
+        .search-box, .donor-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #ffe5e5;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        button, .btn {
+            display: inline-block;
+            background: #c62828;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 8px;
+            margin-top: 18px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .donor-card h3 {
+            color: #b71c1c;
+            margin-bottom: 12px;
+        }
+
+        .donor-card p {
+            margin: 7px 0;
+            font-size: 14px;
+        }
+
+        .empty {
+            margin-top: 20px;
+            color: #777;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">❤️ BloodConnect</div>
+    <a href="/dashboard">Back to Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <h2>Find Blood Donors 🩸</h2>
+    <p>Search available donors by blood group and city.</p>
+
+    <div class="search-box">
+
+        <form method="GET" action="/find-donor">
+
+            <label>Blood Group</label>
+
+            <select name="blood_group">
+                <option value="">All Blood Groups</option>
+                {% for group in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+                    <option value="{{ group }}"
+                        {% if blood_group == group %}selected{% endif %}>
+                        {{ group }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>City</label>
+            <input type="text" name="city"
+                   value="{{ city }}"
+                   placeholder="Enter city name">
+
+            <button type="submit">Search Donors</button>
+
+        </form>
+
+    </div>
+
+    <h2 style="margin-top:35px;">Available Donors</h2>
+
+    {% if donors %}
+
+        {% for donor in donors %}
+
+        <div class="donor-card">
+
+            <h3>❤️ {{ donor.name }}</h3>
+
+            <p><strong>Blood Group:</strong> {{ donor.blood_group }}</p>
+            <p><strong>City:</strong> {{ donor.city }}</p>
+            <p><strong>Contact:</strong> {{ donor.phone }}</p>
+            <p><strong>Status:</strong> {{ donor.availability }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty">No available donors found. Try another search.</p>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 BloodConnect | Connecting Donors, Saving Lives ❤️
+</footer>
+
+</body>
+</html>

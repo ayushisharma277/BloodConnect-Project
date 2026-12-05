@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Requests | BloodConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff0f0, #ffe0e0);
+            color: #333;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(180, 30, 30, 0.10);
+        }
+
+        h1 {
+            color: #c62828;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 22px;
+        }
+
+        .success {
+            background: #e8f8ed;
+            color: #218838;
+            border: 1px solid #b7e4c7;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c62828;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .btn:hover {
+            background: #a31515;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            margin-top: 5px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #c62828;
+            color: white;
+        }
+
+        tr:hover {
+            background: #fff5f5;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .other {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .empty {
+            background: #fff5f5;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            color: #777;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #c62828;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🩸 My Blood Requests</h1>
+
+    <p class="subtitle">
+        View and track all your submitted blood requests.
+    </p>
+
+    {% if success %}
+        <div class="success">
+            ✓ Your blood request has been submitted successfully!
+        </div>
+    {% endif %}
+
+    <a href="/request-blood" class="btn">
+        + Submit New Blood Request
+    </a>
+
+    {% if requests %}
+
+    <div class="table-wrapper">
+        <table>
+            <tr>
+                <th>Patient Name</th>
+                <th>Blood Group</th>
+                <th>Units</th>
+                <th>City</th>
+                <th>Required Date</th>
+                <th>Status</th>
+                <th>Donor Details</th>
+            </tr>
+
+            {% for r in requests %}
+            <tr>
+                <td>{{ r.patient_name }}</td>
+                <td>{{ r.blood_group }}</td>
+                <td>{{ r.units }}</td>
+                <td>{{ r.city }}</td>
+                <td>{{ r.required_date }}</td>
+                <td>
+                    {% if r.status == 'Pending' %}
+                        <span class="status pending">Pending</span>
+                    {% elif r.status == 'Accepted' %}
+                        <span class="status approved">Accepted</span>
+                    {% elif r.status == 'Rejected' %}
+                        <span class="status rejected">Rejected</span>
+                    {% else %}
+                        <span class="status other">{{ r.status }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if r.donor_name %}
+                        <b>{{ r.donor_name }}</b><br>
+                        Phone: {{ r.donor_phone }}
+                    {% else %}
+                        No donor accepted yet
+                    {% endif %}
+
+                    {% if r.rejected_count > 0 %}
+                        <br>
+                        <small>{{ r.rejected_count }} donor(s) rejected</small>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <h3>💗 No Blood Requests Yet!</h3>
+        <p>You haven't submitted any blood requests.</p>
+        <p>Click the red button above to create your first request.</p>
+    </div>
+
+    {% endif %}
+
+    <a href="/dashboard" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
